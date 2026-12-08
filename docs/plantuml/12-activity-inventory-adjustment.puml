@@ -1,0 +1,27 @@
+@startuml
+title Hoat dong - Dieu chinh ton kho theo lo
+skinparam shadowing false
+
+start
+:Chon san pham va lô can dieu chinh;
+:Nhap tang/giam, so luong va ly do;
+:May chu kiem tra du lieu dau vao;
+:Bat dau transaction;
+:Khoa ban ghi lo;
+if (Huong dieu chinh?) then (Tang)
+  :Delta = +so luong;
+else (Giam)
+  :Delta = -so luong;
+endif
+:Tinh ton moi = ton hien tai + Delta;
+if (Ton moi >= 0?) then (Co)
+  :Cap nhat remaining_quantity;
+  :Ghi BatchInventoryAdjustment\nlo, nguoi thao tac, delta va ly do;
+  :Commit transaction;
+  :Thong bao dieu chinh thanh cong;
+else (Khong)
+  :Rollback transaction;
+  :Bao loi: khong du ton de giam;
+endif
+stop
+@enduml

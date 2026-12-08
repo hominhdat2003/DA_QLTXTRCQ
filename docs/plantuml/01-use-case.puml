@@ -1,0 +1,55 @@
+@startuml
+title Use Case - Quan ly nong san va truy xuat hoa don
+left to right direction
+skinparam shadowing false
+skinparam packageStyle rectangle
+
+actor "Khach hang" as Customer
+actor "Nhan vien" as Staff
+actor "Quan tri vien" as Admin
+Admin --|> Staff
+
+rectangle "He thong Nong San Xanh" {
+  usecase "Xem, tim va loc\nsan pham cong khai" as UC_Catalog
+  usecase "Dang ky / dang nhap\ntai khoan khach" as UC_CustomerAuth
+  usecase "Dat hang va theo doi\ndon cua toi" as UC_Order
+  usecase "Tra cuu hoa don ban\nbang QR" as UC_SalesTrace
+  usecase "Tra cuu lo / hoa don nhap\nbang QR hoac ma" as UC_SourceTrace
+  usecase "Dang nhap" as UC_Login
+  usecase "Quan li san pham\nva gia ban" as UC_Product
+  usecase "Lap va chinh sua\nhoa don nhap" as UC_Purchase
+  usecase "Xem va dieu chinh ton\nco ly do" as UC_Stock
+  usecase "Quan li don ban\nva trang thai" as UC_SalesAdmin
+  usecase "Ghi nhat ky lo\nva in QR" as UC_Batch
+  usecase "Quan li nha cung cap" as UC_Supplier
+  usecase "Xem bao cao tong quan" as UC_Dashboard
+  usecase "Quan li danh muc" as UC_Categories
+  usecase "Quan li tai khoan\nkhach hang" as UC_Customers
+  usecase "Xuat hoa don ban PDF" as UC_Pdf
+  usecase "Xem bao cao ban hang" as UC_Reports
+}
+
+Customer --> UC_Catalog
+Customer --> UC_CustomerAuth
+Customer --> UC_Order
+Customer --> UC_SalesTrace
+Customer --> UC_SourceTrace
+Customer --> UC_Pdf
+Staff --> UC_Login
+Staff --> UC_Product
+Staff --> UC_Purchase
+Staff --> UC_Stock
+Staff --> UC_SalesAdmin
+Staff --> UC_Pdf
+Staff --> UC_Batch
+Staff --> UC_Dashboard
+Admin --> UC_Supplier
+Admin --> UC_Categories
+Admin --> UC_Customers
+Admin --> UC_Reports
+
+note bottom of UC_SalesTrace
+Ten khach chi hien thi da che mot phan.
+Khong hien dien thoai / dia chi.
+end note
+@enduml

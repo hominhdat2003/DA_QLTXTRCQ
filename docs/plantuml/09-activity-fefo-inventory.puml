@@ -1,0 +1,39 @@
+@startuml
+title Hoat dong - Phan bo FEFO, cap nhat va hoan ton
+skinparam shadowing false
+
+start
+:Nhan dong san pham va so luong can ban;
+:Bat dau database transaction;
+:Sap xep lo theo han su dung\ngan nhat truoc (FEFO);
+:Khoa cac lo con han;
+:Con so luong can phan bo;
+while (Con can phan bo?) is (Co)
+  :Doc ton con lai cua lo hien tai;
+  :Lay min(ton lo, so luong can);
+  :Ghi allocation vao dong don;
+  :Giam remaining_quantity cua lo;
+endwhile (Khong)
+if (Da phan bo du?) then (Co)
+  :Tao sales order va sales invoice;
+  :Commit transaction;
+  if (Nhan vien xu li don) then (Huy truoc hoan tat)
+    :Bat dau transaction huy;
+    :Cong allocation ve dung tung lo;
+    :Ghi lich su trang thai va ly do;
+    :Commit transaction;
+  else (Hoan tat)
+    :Ghi su kien dispatch vao nhat ky lo;
+    :Cap nhat trang thai va lich su;
+  endif
+else (Khong)
+  :Rollback transaction;
+  :Khong tao don va khong doi ton;
+endif
+stop
+
+note right
+Lo da het han khong tham gia phan bo.
+Gia tri ton chinh xac khong cong khai.
+end note
+@enduml

@@ -1,0 +1,14 @@
+@extends('layouts.app')
+@section('title', 'Báo cáo bán hàng')
+@section('breadcrumb', 'Báo cáo bán hàng')
+@section('content')
+<div class="page-heading"><div><h1>Báo cáo bán hàng</h1><p class="subtitle">Số liệu được tổng hợp trực tiếp từ đơn hàng trong khoảng thời gian chọn.</p></div></div>
+@if ($errors->any())<div class="alert alert-error" role="alert">{{ $errors->first() }}</div>@endif
+<section class="panel"><form method="get" action="{{ route('bao-cao-ban-hang') }}" class="toolbar"><div class="toolbar-left"><label class="field">Từ ngày<input type="date" name="from" value="{{ $from }}" required></label><label class="field">Đến ngày<input type="date" name="to" value="{{ $to }}" required></label></div><button type="submit" class="button button-primary">Xem báo cáo</button></form></section>
+<section class="stats" style="margin-top:16px"><article class="stat-card"><div class="stat-top"><span>Tổng số đơn</span></div><strong class="stat-number">{{ number_format($orderCount) }}</strong><div class="stat-foot">Bao gồm đơn đã hủy</div></article><article class="stat-card"><div class="stat-top"><span>Doanh thu ghi nhận</span></div><strong class="stat-number stat-money">{{ number_format($revenue, 0, ',', '.') }} đ</strong><div class="stat-foot">Không tính đơn đã hủy</div></article><article class="stat-card"><div class="stat-top"><span>Đã hoàn tất</span></div><strong class="stat-number">{{ number_format($completedCount) }}</strong><div class="stat-foot">Đơn đã giao/hoàn tất</div></article><article class="stat-card"><div class="stat-top"><span>Đang xử lí</span></div><strong class="stat-number">{{ number_format($pendingCount) }}</strong><div class="stat-foot">Chờ xác nhận hoặc đã xác nhận</div></article></section>
+<div class="dashboard-grid"><section class="panel"><div class="panel-heading"><div><h2>Doanh thu theo ngày</h2><p>Đơn bị hủy không được tính doanh thu.</p></div></div><div class="invoice-list">
+@forelse ($salesByDay as $day)<div class="invoice-row"><strong>{{ \Illuminate\Support\Carbon::parse($day->sales_date)->format('d/m/Y') }}</strong><span class="invoice-total">{{ number_format((float) $day->revenue, 0, ',', '.') }} đ</span></div>@empty<div class="empty">Chưa phát sinh doanh thu trong khoảng thời gian này.</div>@endforelse
+</div></section><section class="panel"><div class="panel-heading"><div><h2>Sản phẩm bán chạy</h2><p>Tối đa 10 sản phẩm theo doanh thu.</p></div></div><div class="table-wrap"><table><thead><tr><th>SẢN PHẨM</th><th>SỐ LƯỢNG</th><th>DOANH THU</th></tr></thead><tbody>
+@forelse ($topProducts as $product)<tr><td>{{ $product->name }}</td><td>{{ number_format((float) $product->quantity_sold, 3) }} {{ $product->unit }}</td><td>{{ number_format((float) $product->revenue, 0, ',', '.') }} đ</td></tr>@empty<tr><td colspan="3" class="empty">Chưa có dữ liệu.</td></tr>@endforelse
+</tbody></table></div></section></div>
+@endsection

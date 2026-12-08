@@ -1,0 +1,33 @@
+@startuml
+title Kien truc trien khai Laravel MVC
+top to bottom direction
+skinparam componentStyle rectangle
+skinparam shadowing false
+
+actor "Khach hang / Nhan vien / Quan tri vien" as User
+component "Trinh duyet\nHTML, CSS" as Browser
+component "Laravel Web Routes" as Routes
+component "Middleware\nSession, Customer / Staff / Admin Role,\nCSRF, Throttle" as Middleware
+component "Controllers\nValidation va nghiep vu" as Controllers
+component "Eloquent Models\nQuan he va transaction" as Models
+component "Blade Views\nGiao dien cong khai / noi bo" as Views
+component "BatchEventIntegrityService\nHMAC nhat ky lo" as Integrity
+component "TraceabilityQrCodeService\nQR truy xuat" as QrCode
+component "DomPDF\nXuat hoa don PDF" as Pdf
+database "CSDL quan he\nSQLite / MySQL" as Database
+storage "Session Laravel\nGio hang tam" as Session
+
+User --> Browser
+Browser --> Routes : HTTP request
+Routes --> Middleware
+Middleware --> Controllers
+Controllers --> Models
+Models --> Database
+Controllers --> Views : du lieu da xu ly
+Views --> Browser : HTML
+Controllers --> Integrity : ghi / xac minh su kien
+Integrity --> Database
+Controllers --> QrCode : tao SVG QR / QR trong PDF
+Controllers --> Pdf : ket xuat hoa don
+Controllers --> Session : doc / cap nhat gio hang
+@enduml

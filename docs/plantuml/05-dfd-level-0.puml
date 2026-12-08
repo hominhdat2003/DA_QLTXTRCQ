@@ -1,0 +1,46 @@
+@startuml
+title DFD muc 0 - Tong quan luong du lieu
+left to right direction
+skinparam shadowing false
+
+actor "Khach hang" as Customer
+actor "Nhan vien / Quan tri vien" as Staff
+rectangle "1.0\nQuan li danh muc\nva gia ban" as Catalog
+rectangle "2.0\nTiep nhan va xu li\ndon ban" as Order
+rectangle "3.0\nQuan li nhap hang,\nlo va ton kho" as Inventory
+rectangle "4.0\nLap hoa don va\ntra cuu QR" as Trace
+rectangle "0.1\nDang ky, dang nhap\nva phan quyen" as Accounts
+database "D1\nSan pham" as D1
+database "D2\nDon ban, dong don,\nhoa don ban" as D2
+database "D3\nHoa don nhap,\nlo va ton" as D3
+database "D4\nSu kien va\nlich su" as D4
+database "D5\nTai khoan khach\nva vai tro" as D5
+
+Customer --> Catalog : Tim kiem, loc
+Catalog --> Customer : San pham va gia ban
+Catalog --> D1 : Doc san pham / gia
+Staff --> Catalog : Cap nhat san pham / gia
+Catalog --> D1 : Luu thay doi
+Customer --> Order : Tai khoan, gio hang\nva thong tin dat
+Order --> Customer : Don cua toi / hoa don PDF
+Customer --> Accounts : Dang ky / dang nhap
+Accounts --> D5 : Tao tai khoan / xac thuc
+Accounts --> Customer : Phien dang nhap
+Order --> D5 : Gan don voi tai khoan
+Order --> D1 : Kiem tra gia va trang thai
+Order --> D2 : Tao don va hoa don ban
+Order --> D3 : Kiem tra, phan bo, tru ton lo
+Staff --> Order : Xac nhan / hoan tat / huy
+Order --> D3 : Hoan ton dung lo khi huy
+Order --> D4 : Luu lich su va moc xuat hang
+Staff --> Inventory : Nhap hang / dieu chinh ton
+Inventory --> D3 : Luu hoa don nhap, lo, ton
+Inventory --> D4 : Luu dieu chinh / su kien lo
+Customer --> Trace : Quet QR / nhap ma tra cuu
+Trace --> D2 : Doc hoa don ban va dong don
+Trace --> D3 : Doc lo va hoa don nhap lien quan
+Trace --> D4 : Doc cac su kien cong khai
+Trace --> Customer : Hoa don va nguon goc da loc
+Staff --> Trace : In tem / kiem tra ho so
+Trace --> Staff : QR va thong tin noi bo
+@enduml

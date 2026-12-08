@@ -1,0 +1,164 @@
+@startuml
+title ERD - Nhap hang, ban hang va truy xuat theo lo
+hide methods
+hide circle
+skinparam linetype ortho
+skinparam shadowing false
+
+entity "users" as users {
+  * id : BIGINT
+  --
+  name : STRING
+  email : STRING
+  role : STRING
+  phone : STRING nullable
+  delivery_address : TEXT nullable
+  is_active : BOOLEAN
+}
+entity "product_categories" as categories {
+  * id : BIGINT
+  --
+  name : STRING
+  description : TEXT nullable
+}
+entity "suppliers" as suppliers {
+  * id : BIGINT
+  --
+  name : STRING
+  phone : STRING
+}
+entity "products" as products {
+  * id : BIGINT
+  --
+  sku : STRING
+  name : STRING
+  category : STRING
+  unit : STRING
+  sale_price : DECIMAL
+  is_active : BOOLEAN
+}
+entity "invoices (nhap)" as purchase_invoices {
+  * id : BIGINT
+  --
+  code : STRING
+  trace_code : STRING
+  supplier_id : BIGINT
+  user_id : BIGINT
+  total_amount : DECIMAL
+  issued_at : DATE
+}
+entity "invoice_items" as invoice_items {
+  * id : BIGINT
+  --
+  invoice_id : BIGINT
+  product_id : BIGINT
+  quantity : DECIMAL
+  unit_price : DECIMAL
+}
+entity "batches" as batches {
+  * id : BIGINT
+  --
+  product_id : BIGINT
+  invoice_item_id : BIGINT
+  code : STRING
+  trace_code : STRING
+  expires_at : DATE
+  remaining_quantity : DECIMAL
+}
+entity "batch_events" as events {
+  * id : BIGINT
+  --
+  batch_id : BIGINT
+  user_id : BIGINT
+  event_type : STRING
+  event_hash : STRING
+  previous_hash : STRING
+}
+entity "batch_inventory_adjustments" as adjustments {
+  * id : BIGINT
+  --
+  batch_id : BIGINT
+  user_id : BIGINT
+  quantity_delta : DECIMAL
+  reason : TEXT
+}
+entity "invoice_edits" as invoice_edits {
+  * id : BIGINT
+  --
+  invoice_id : BIGINT
+  user_id : BIGINT
+  changes : JSON
+  reason : TEXT
+}
+entity "sales_orders" as orders {
+  * id : BIGINT
+  --
+  order_number : STRING
+  trace_code : STRING
+  customer_id : BIGINT nullable
+  customer_name : STRING
+  customer_phone : STRING
+  delivery_address : TEXT
+  status : STRING
+  total_amount : DECIMAL
+}
+entity "sales_order_items" as order_items {
+  * id : BIGINT
+  --
+  sales_order_id : BIGINT
+  product_id : BIGINT
+  quantity : DECIMAL
+  unit_price : DECIMAL
+}
+entity "sales_order_batch_allocations" as allocations {
+  * id : BIGINT
+  --
+  sales_order_item_id : BIGINT
+  batch_id : BIGINT
+  quantity : DECIMAL
+}
+entity "sales_invoices" as sales_invoices {
+  * id : BIGINT
+  --
+  sales_order_id : BIGINT
+  invoice_number : STRING
+  trace_code : STRING
+  total_amount : DECIMAL
+}
+entity "sales_order_status_histories" as histories {
+  * id : BIGINT
+  --
+  sales_order_id : BIGINT
+  user_id : BIGINT
+  from_status : STRING
+  to_status : STRING
+  reason : TEXT
+}
+
+users ||--o{ purchase_invoices : creates
+categories ||--o{ products : category name
+suppliers ||--o{ purchase_invoices : supplies
+purchase_invoices ||--|{ invoice_items : contains
+products ||--o{ invoice_items : purchased
+products ||--o{ batches : has
+invoice_items ||--o| batches : creates
+batches ||--o{ events : tracks
+users ||--o{ events : records
+batches ||--o{ adjustments : adjusted
+users ||--o{ adjustments : records
+purchase_invoices ||--o{ invoice_edits : revised
+users ||--o{ invoice_edits : records
+products ||--o{ order_items : sold
+orders ||--|{ order_items : contains
+users |o--o{ orders : customer account
+orders ||--|| sales_invoices : invoiced
+order_items ||--o{ allocations : allocated
+batches ||--o{ allocations : fulfills
+orders ||--o{ histories : logs
+users |o--o{ histories : updates
+
+note bottom of products
+category is a string matching product_categories.name.
+The relationship is maintained by product validation and category rename actions.
+end note
+@enduml

@@ -1,0 +1,19 @@
+{
+  "task.allowAutomaticTasks": "on",
+  "terminalOpenWith.mappings": [
+    {
+      "glob": "http://127.0.0.1:8000/**",
+      "app": "chrome"
+    },
+    {
+      "glob": "http://localhost:8000/**",
+      "app": "chrome"
+    }
+  ],
+  "remote.portsAttributes": {
+    "8000": {
+      "label": "Laravel - Nông Sản Xanh",
+      "onAutoForward": "openBrowser"
+    }
+  }
+}

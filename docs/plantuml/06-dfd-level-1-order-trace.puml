@@ -1,0 +1,65 @@
+@startuml
+title DFD muc 1 - Phan ra dat hang va truy xuat hoa don ban
+left to right direction
+skinparam shadowing false
+
+actor "Khach hang" as Customer
+actor "Nhan vien" as Staff
+rectangle "2.0\nXac thuc tai khoan\nkhach hang" as P20
+rectangle "2.1\nXem san pham,\nquan li gio hang" as P21
+rectangle "2.2\nKiem tra thong tin\ndat hang" as P22
+rectangle "2.3\nKhoa va phan bo\nlo FEFO" as P23
+rectangle "2.4\nGhi don va\nhoa don ban" as P24
+rectangle "2.5\nXu li trang thai,\nhoan ton / xuat" as P25
+rectangle "4.1\nTim hoa don theo\ntoken QR" as P41
+rectangle "4.2\nGom dong hang,\nlo va su kien" as P42
+rectangle "4.3\nLoc du lieu rieng tu\nva hien thi" as P43
+rectangle "4.4\nKiem tra chu don\nva xuat PDF" as P44
+rectangle "4.5\nTra cuu lich su don\ncua tai khoan" as P45
+database "D1\nSan pham / gia" as D1
+database "D2\nSession gio hang" as D2
+database "D3\nDon ban / hoa don" as D3
+database "D4\nLo / ton / su kien" as D4
+database "D5\nTai khoan khach\nva vai tro" as D5
+
+Customer --> P21 : Chon san pham, so luong
+P21 --> D1 : Doc danh muc va gia
+P21 --> D2 : Luu gio tam
+P21 --> Customer : Gio hang / tong tam tinh
+Customer --> P20 : Dang ky / dang nhap
+P20 --> D5 : Tao tai khoan /\nxac thuc vai tro
+P20 --> Customer : Phien khach hang
+Customer --> P22 : Tai khoan, ten,\ndien thoai, dia chi nhan
+P22 --> D5 : Xac nhan tai khoan\nva trang thai
+P22 --> D1 : Xac nhan san pham va gia
+P22 --> P23 : Du lieu don hop le
+P23 --> D4 : Khoa lo con han,\ndoc remaining_quantity
+P23 --> D4 : Ghi phan bo, tru ton
+P23 --> P24 : Danh sach dong va lo
+P23 --> P22 : Thieu ton / validation
+P24 --> D3 : Tao order, items,\nsales invoice, token
+P24 --> D5 : Gan customer_id vao don
+P24 --> D3 : Ghi trang thai ban dau
+P24 --> Customer : Lien ket hoa don / QR
+Customer --> P44 : Xem / tai hoa don PDF
+P44 --> D5 : Kiem tra tai khoan\nva quyen chu don
+P44 --> D3 : Doc don, dong hang,\nhoa don ban
+P44 --> Customer : PDF hoa don co QR
+Customer --> P45 : Mo lich su don
+P45 --> D5 : Xac minh tai khoan
+P45 --> D3 : Doc cac don theo customer_id
+P45 --> Customer : Chi don thuoc tai khoan
+Staff --> P25 : Xac nhan / hoan tat / huy
+P25 --> D3 : Cap nhat trang thai,\nlich su co ly do
+P25 --> D4 : Huy: hoan dung lo\nHoan tat: ghi su kien xuat
+Customer --> P41 : Quet QR hoa don ban
+P41 --> D3 : Tim token va don hang
+P41 --> P42 : Hoa don hop le
+P42 --> D4 : Lay lo phan bo va\nsu kien cong khai
+P42 --> P43 : Chi tiet hoa don va nguon
+P43 --> Customer : Ten che mot phan,\ndong hang, tong tien, lo
+note bottom of P43
+Khong tra dien thoai, dia chi,
+ton chinh xac hoac ghi chu noi bo.
+end note
+@enduml

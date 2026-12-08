@@ -1,0 +1,41 @@
+@startuml
+title Tuan tu - Quet QR hoa don ban de truy xuat
+autonumber
+skinparam shadowing false
+
+actor "Khach hang" as Customer
+boundary "Trinh duyet / camera QR" as Browser
+control "SalesTraceabilityController" as Controller
+entity "SalesInvoice" as Invoice
+entity "SalesOrder va Items" as Order
+entity "Allocations / Batch" as Batch
+entity "BatchEventIntegrityService" as Integrity
+database "CSDL" as DB
+
+Customer -> Browser : Quet QR hoa don ban
+Browser -> Controller : GET /don-hang/{traceCode}
+Controller -> Invoice : Tim hoa don theo token
+Invoice -> DB : SELECT sales_invoices WHERE trace_code = ?
+DB --> Invoice : Hoa don hoac khong tim thay
+alt Token khong hop le
+  Invoice --> Controller : Not found
+  Controller --> Browser : Trang 404
+else Tim thay hoa don
+  Controller -> Order : Tai don, dong hang, ten khach
+  Order -> DB : Doc sales_orders va sales_order_items
+  DB --> Order : Thong tin don va gia tai thoi diem dat
+  Controller -> Batch : Doc allocations va cac lo
+  Batch -> DB : Doc batch, purchase invoice, supplier
+  DB --> Batch : Ho so nguon cua tung lo
+  Controller -> Integrity : Xac minh chuoi su kien tung lo
+  Integrity -> DB : Doc public batch_events
+  DB --> Integrity : Cac su kien va hash
+  Integrity --> Controller : Ket qua toan ven
+  Controller --> Browser : Render hoa don, lo va hanh trinh cong khai
+  note over Browser
+    Hien ten khach da che mot phan,
+    san pham, so tien va nguon goc.
+    Khong hien dien thoai / dia chi.
+  end note
+end
+@enduml

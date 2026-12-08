@@ -1,0 +1,45 @@
+@startuml
+title So do trien khai - He thong Nong San Xanh
+left to right direction
+skinparam shadowing false
+skinparam componentStyle rectangle
+
+actor "Khach hang" as Customer
+actor "Nhan vien" as Staff
+actor "Quan tri vien" as Admin
+
+node "Thiet bi nguoi dung" as Client {
+  component "Trinh duyet web" as Browser
+  component "Camera quet QR" as Camera
+}
+
+node "May chu ung dung" as AppServer {
+  component "PHP 8.2+ / PHP-FPM" as PHP
+  component "Laravel 12" as Laravel
+  component "Blade / Routes / Middleware" as Web
+  component "Eloquent ORM" as ORM
+  component "Services: QR / HMAC / DomPDF" as Services
+}
+
+node "May chu co so du lieu" as DbServer {
+  database "SQLite" as SQLite
+  database "MySQL 8+" as MySQL
+}
+
+node "Thiet bi nhan" as Printer {
+  component "May in QR / tem" as Print
+}
+
+Customer --> Browser : HTTP/HTTPS
+Staff --> Browser : HTTP/HTTPS
+Admin --> Browser : HTTP/HTTPS
+Camera --> Browser : Mo lien ket truy xuat
+Browser --> Web : Request
+Web --> PHP
+PHP --> Laravel
+Laravel --> ORM
+ORM --> SQLite : Cau hinh mac dinh
+ORM --> MySQL : Cau hinh thay the
+Laravel --> Services
+Services --> Printer : Hien thi / tai QR de in
+@enduml

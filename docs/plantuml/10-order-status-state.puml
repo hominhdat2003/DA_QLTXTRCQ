@@ -1,0 +1,35 @@
+@startuml
+title So do trang thai - Don ban hang
+skinparam shadowing false
+
+[*] --> Pending : Khach dat don thanh cong
+
+Pending --> Confirmed : Nhan vien xac nhan
+Pending --> Cancelled : Nhan vien huy
+
+Confirmed --> Completed : Nhan vien hoan tat
+Confirmed --> Cancelled : Nhan vien huy
+
+Cancelled --> [*]
+Completed --> [*]
+
+note right of Pending
+Giu hang bang allocations
+va khong moi truong thanh toan.
+end note
+
+note right of Confirmed
+Chua ghi su kien xuat hang
+cho den khi hoan tat.
+end note
+
+note right of Cancelled
+Cong lai so luong allocation
+ve dung tung lo nguon.
+end note
+
+note right of Completed
+Ghi su kien dispatch vao
+nhat ky cac lo lien quan.
+end note
+@enduml

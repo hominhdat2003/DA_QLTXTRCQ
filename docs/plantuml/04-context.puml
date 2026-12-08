@@ -1,0 +1,28 @@
+@startuml
+title So do ngu canh he thong
+left to right direction
+skinparam shadowing false
+
+actor "Khach hang" as Customer
+actor "Nha cung cap" as Supplier
+actor "Nhan vien" as Staff
+actor "Quan tri vien" as Admin
+rectangle "He thong quan li va truy xuat\nNong San Xanh (Laravel)" as System
+cloud "CSDL SQLite / MySQL" as Database
+cloud "May in / camera quet QR" as Devices
+
+Customer --> System : Dang ky / dang nhap,\ntim san pham, dat hang
+System --> Customer : Danh muc, lich su don,\nPDF ca nhan va QR cong khai
+Supplier --> Staff : Chung tu va thong tin lo hang
+Staff --> System : Quan li nhap hang, don ban,\nton va nhat ky lo
+Admin --> System : Quan tri danh muc, khach hang,\nbao cao va nha cung cap
+System --> Database : Doc / ghi du lieu
+Database --> System : Ho so, ton va nhat ky
+System --> Devices : Hien thi / in ma QR
+Devices --> System : Mo lien ket truy xuat
+
+note bottom of System
+Prototype chua tich hop cong thanh toan,
+hang van chuyen hoac hoa don dien tu thue.
+end note
+@enduml

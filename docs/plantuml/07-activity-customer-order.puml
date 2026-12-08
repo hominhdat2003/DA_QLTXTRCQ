@@ -1,0 +1,41 @@
+@startuml
+title Hoat dong - Khach dat hang va nhan QR hoa don
+skinparam shadowing false
+
+start
+:Mo danh muc cong khai;
+:Tim / loc san pham;
+:Chon san pham va so luong;
+:Them san pham vao gio;
+while (Tiep tuc mua?) is (Co)
+  :Chon them san pham;
+  :Cap nhat gio hang;
+endwhile (Khong)
+:Dang nhap hoac dang ky\ntai khoan khach hang;
+if (Tai khoan hop le\nva dang hoat dong?) then (Co)
+:Nhap ten, dien thoai,\ndia chi nhan hang;
+:Gui don dat hang;
+:May chu kiem tra san pham,\ngia va du lieu gio;
+if (San pham con kinh doanh\nva gia hop le?) then (Co)
+  :Khoa cac lo con han;
+  :Phan bo so luong theo FEFO;
+  if (Du ton cho tat ca dong?) then (Co)
+    :Trong transaction, tru ton\nva luu allocations;
+    :Tao don ban, hoa don ban,\ntoken QR va lich su;
+    :Xoa gio hang khoi session;
+    :Hien trang hoa don ban\nva QR truy xuat;
+    :Luu don gan voi tai khoan khach;
+    :Khach xem lich su don\nva tai PDF trong tai khoan;
+    :Khach quet QR de xem cac lo;
+  else (Khong)
+    :Rollback transaction;
+    :Bao het hang va yeu cau\ncap nhat gio;
+  endif
+else (Khong)
+  :Tu choi don va bao cap nhat gio;
+endif
+else (Khong)
+  :Yeu cau dang nhap lai\nhoac cap nhat tai khoan;
+endif
+stop
+@enduml

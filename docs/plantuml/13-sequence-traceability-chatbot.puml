@@ -1,0 +1,34 @@
+@startuml
+title Tuan tu - Chatbot truy xuat nguon goc
+autonumber
+skinparam shadowing false
+
+actor "Nguoi dung" as User
+boundary "Giao dien chatbot" as View
+control "TraceabilityChatbotController" as Controller
+entity "TraceabilityChatbotService" as Chatbot
+entity "Product" as Product
+entity "Batch" as Batch
+entity "BatchEvent" as Event
+database "CSDL" as DB
+
+User -> View : Gui cau hoi chua ten/SKU\nhoac noi dung truy van
+View -> Controller : POST tro-ly-truy-xuat
+Controller -> Controller : Kiem tra question; toi da 500 ky tu
+Controller -> Chatbot : reply(question)
+Chatbot -> Product : Tim san pham dang kinh doanh
+Product -> DB : SELECT san pham theo ten/SKU
+DB --> Product : Ket qua nhan dien
+alt Khong nhan dien duoc san pham
+  Chatbot --> Controller : Yeu cau nhap ten hoac SKU
+else Tim thay san pham
+  Chatbot -> Batch : Lay toi 5 lo gan nhat\nco su kien cong khai
+  Batch -> DB : SELECT lo, nha cung cap,\nhoa don nhap va su kien
+  DB --> Batch : Du lieu truy xuat cong khai
+  Batch --> Chatbot : Vung trong, thu hoach,\nhan dung, chung nhan, hanh trinh
+  Chatbot -> Chatbot : Phan tich cau hoi:\nguon goc/thu hoach/HSD/chung nhan/hanh trinh
+  Chatbot --> Controller : Cau tra loi da loc du lieu cong khai
+end
+Controller --> View : JSON {answer}
+View --> User : Hien cau tra loi va canh bao demo neu co
+@enduml

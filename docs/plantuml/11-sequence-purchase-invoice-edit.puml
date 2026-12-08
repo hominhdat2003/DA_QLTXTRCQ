@@ -1,0 +1,41 @@
+@startuml
+title Tuan tu - Lap va chinh sua hoa don nhap
+autonumber
+skinparam shadowing false
+
+actor "Nhan vien" as Staff
+boundary "Giao dien hoa don" as View
+control "InvoiceController" as Controller
+entity "Invoice / InvoiceItem" as Invoice
+entity "Batch" as Batch
+entity "InvoiceEdit" as Edit
+entity "BatchEventIntegrityService" as Integrity
+database "CSDL" as DB
+
+== Lap hoa don ==
+Staff -> View : Nhap nha cung cap, ngay,\ndong san pham va thong tin lo
+View -> Controller : POST hoa-don
+Controller -> Controller : Kiem tra ngay, so luong,\ndon gia va trang thai san pham
+Controller -> DB : Bat dau transaction
+Controller -> Invoice : Tao Invoice va InvoiceItems
+Controller -> Batch : Tao mot lo rieng cho moi dong
+Controller -> Integrity : Ghi hoac su kien thu hoach/tiep nhan
+Integrity -> DB : Ghi hash lien ket su kien
+DB --> Controller : Commit
+Controller --> View : Chuyen den chi tiet hoa don
+
+== Chinh sua hoa don ==
+Staff -> View : Sua trang thai, ghi chu,\nso luong hoac don gia dong hang
+View -> Controller : PUT hoa-don/{invoice}
+Controller -> Controller : Kiem tra dung ID,\nkhong cho them/xoa dong
+Controller -> DB : Bat dau transaction va khoa ban ghi
+Controller -> Batch : Tinh lai remaining_quantity\n= ton hien tai + thay doi so luong
+alt Tinh toan co remaining < 0
+  Controller --> View : Validation error; rollback
+else Hop le
+  Controller -> Invoice : Cap nhat dong, tong tien\ntrang thai va ghi chu
+  Controller -> Edit : Ghi lich su thay doi va ly do
+  DB --> Controller : Commit
+  Controller --> View : Thong bao cap nhat thanh cong
+end
+@enduml
